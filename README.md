@@ -136,7 +136,7 @@ Chọn hosting hỗ trợ Next.js/Node.js. Thêm `NEXT_PUBLIC_SUPABASE_URL`, `NE
 
 ## Giấy phép
 
-Repository chưa có tệp LICENSE. Hãy liên hệ chủ dự án trước khi tái sử dụng hoặc phân phối mã nguồn.
+Repository dùng giấy phép MIT. Xem [LICENSE](LICENSE) để biết đầy đủ điều khoản; khi phân phối lại, cần giữ thông báo bản quyền và giấy phép.
 
 </details>
 
@@ -274,6 +274,6 @@ Choose a host that supports Next.js/Node.js. Add `NEXT_PUBLIC_SUPABASE_URL`, `NE
 
 ## License
 
-There is no LICENSE file yet. Contact the project owner before reusing or redistributing the source.
+This repository is licensed under the MIT License. See [LICENSE](LICENSE) for the full terms; redistributions must retain the copyright and license notice.
 
 </details>
