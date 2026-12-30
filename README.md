@@ -1,4 +1,23 @@
+<p align="right"><a href="./README.md"><img src="https://img.shields.io/badge/VN-Ti%E1%BA%BFng%20Vi%E1%BB%87t-138c78?style=for-the-badge" alt="Tiếng Việt"></a> <a href="./README.en.md"><img src="https://img.shields.io/badge/EN-English-355d91?style=for-the-badge" alt="English"></a></p>
+
 # AI Life Assistant
+
+<p align="center"><strong>Quản lý công việc, mục tiêu, thói quen và AI chat tùy chọn.</strong></p>
+
+<p align="center">[GitHub](https://github.com/duongdvh/life-assistant)</p>
+
+<p align="center"><img src="docs/images/overview.svg" alt="AI Life Assistant" width="880"></p>
+
+<p align="center"><sub>Hình minh họa tính năng, không phải ảnh chụp giao diện.</sub></p>
+
+| Điểm nổi bật | Mô tả |
+| :-- | :-- |
+| 01 | Next.js & Supabase |
+| 02 | Quản lý công việc |
+| 03 | Chat AI tùy chọn |
+
+---
+
 
 > Chọn **Tiếng Việt** hoặc **English** bên dưới. Mỗi phần có thể thu gọn/mở rộng độc lập để chỉ xem ngôn ngữ bạn muốn.
 
