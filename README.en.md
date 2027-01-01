@@ -1,176 +1,103 @@
-<p align="right"><a href="./README.md"><img src="https://img.shields.io/badge/VN-Ti%E1%BA%BFng%20Vi%E1%BB%87t-138c78?style=for-the-badge" alt="Tiếng Việt"></a> <a href="./README.en.md"><img src="https://img.shields.io/badge/EN-English-355d91?style=for-the-badge" alt="English"></a></p>
+<div align="right">
+  <a href="README.md"><img src="https://img.shields.io/badge/Tiếng_Việt-red" alt="Tiếng Việt"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/English-blue" alt="English"></a>
+</div>
 
 # AI Life Assistant
 
-<p align="center"><strong>Productivity app for tasks, goals, habits and optional AI chat.</strong></p>
-
-<p align="center">[GitHub](https://github.com/duongdvh/life-assistant)</p>
-
-<p align="center"><img src="docs/images/overview.svg" alt="AI Life Assistant" width="880"></p>
-
-<p align="center"><sub>Concept illustration, not an application screenshot.</sub></p>
-
-| Highlights | Overview |
-| :-- | :-- |
-| 01 | Next.js & Supabase |
-| 02 | Task management |
-| 03 | Optional AI chat |
-
----
+Productivity app for tasks, goals, habits, memory and optional AI chat.
 
 
-Productivity app for tasks, goals, habits and optional AI chat.
+## Demo
 
-## Complete English guide
+<p align="center"><img src="docs/images/overview.svg" width="880" alt="AI Life Assistant"></p>
 
-## Overview
+Concept illustration, not a screenshot.
 
-AI Life Assistant is a personal full-stack web app for AI chat and managing tasks, goals, habits, and memories. The MVP uses Next.js, React, TypeScript, and Supabase. You configure your own database and authentication; AI chat is optional.
+Public demo URL: **[CẦN BỔ SUNG]**. Run locally using the instructions below.
+
+## Table of contents
+
+- [Introduction](#introduction)
+- [Features](#features)
+- [Technology](#technology)
+- [System requirements and installation](#system-requirements-and-installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Directory structure](#directory-structure)
+- [Testing](#testing)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [FAQ](#faq)
+- [License and contact](#license-and-contact)
+
+## Introduction
+
+For individuals tracking tasks, goals, habits and saved memories.
 
 ## Features
 
-- Sign up and sign in with Supabase Auth.
-- Manage tasks, goals, habits, and habit check-ins.
-- Add, edit, and delete saved memories.
-- Chat through an OpenAI-compatible API. Messages go to your configured AI provider; chat history is not currently stored in the database.
-- Responsive desktop and mobile UI.
+- Supabase Auth sign-up/login.
+- CRUD tasks, goals, habits, check-ins and memories.
+- OpenAI-compatible chat; desktop/mobile interface.
 
-## Prerequisites
+## Technology
 
-| Tool/account | Requirement |
-| --- | --- |
-| Node.js | Version 20.9 or newer; current LTS recommended |
-| npm | Included with Node.js |
-| Git | Clone the repository |
-| Supabase | An account and a dedicated project |
-| AI API | Optional; needed for chat |
-| Browser | Updated Chrome, Edge, Firefox, or Safari |
+Next.js, React, TypeScript, Tailwind CSS, Supabase.
 
-Check with `node --version`, `npm --version`, and `git --version` in PowerShell, macOS, or Linux.
+## System requirements and installation
 
-## Installation
-
-### 1. Clone the project
+Node.js 20.9+, npm, Git and a Supabase account. Install:
 
 ```bash
 git clone https://github.com/duongdvh/life-assistant.git
 cd life-assistant
-npm install
+npm ci
 ```
 
-If Node.js is unsupported, install Node.js 20.9+ and open a fresh terminal.
+Configure below, then `npm run dev`; open http://localhost:3000/.
 
-### 2. Create a Supabase project
+## Usage
 
-1. Create a project at [supabase.com](https://supabase.com/) and wait until it is ready.
-2. Open **SQL Editor** and run all of `supabase/migrations/0001_init.sql`.
-3. In the project's API settings, copy the **Project URL** and **publishable key** (older projects may call it the anon key).
-4. In **Authentication → URL Configuration**, set the Site URL to `http://localhost:3000` and add it to Redirect URLs.
-5. If email confirmation is enabled, open the email link before signing in.
+Create an account, open the workspace, add tasks, goals, habits and memory. AI chat requires a configured provider.
 
-The migration creates tables and RLS policies so each user can access their own data. Never use a service-role key in the browser.
+## Configuration
 
-### 3. Set environment variables
+Run the [migration](supabase/migrations/0001_init.sql) in Supabase. Copy `.env.example` to `.env.local`, set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; optional `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`. Configure Auth Site URL/redirect. Use `npm run build` and `npm run start` for production or a Next.js host with server runtime; never expose secrets on Pages.
 
-Create `.env.local` from `.env.example`.
+## Directory structure
 
-Windows PowerShell:
+- `app/`
+- `components/`
+- `lib/`
+- `supabase/migrations/`
+- `.env.example`
+- `SPEC.md`
+- `CAPABILITY_MAP.md`
+- `PLAN.md`
 
-```powershell
-Copy-Item .env.example .env.local
-notepad .env.local
+## Testing
+
+```sh
+npm run lint && npm run build
 ```
 
-macOS/Linux:
+## Roadmap
 
-```bash
-cp .env.example .env.local
-```
+Track scope and plans in [PLAN.md](PLAN.md); planned items do not imply completed features.
 
-Enter your Supabase URL and publishable key:
+## Contributing
 
-```dotenv
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
-```
+Dedicated `CONTRIBUTING.md`: [CẦN BỔ SUNG]. Open an issue or PR, keep the scope focused, verify changes and do not commit tokens or private data.
 
-Replace the sample values with your project details; quotation marks are not required. Do not commit `.env.local` or share API keys and passwords publicly.
+## FAQ
 
-### 4. AI chat (optional)
+**Is chat history stored in the DB?** Not currently. Messages go to the configured provider; avoid secrets. For table errors, check migration and RLS.
 
-Add these values if you want to use chat:
+## License and contact
 
-```dotenv
-AI_API_KEY=YOUR_SECRET_API_KEY
-AI_BASE_URL=https://api.openai.com/v1
-AI_MODEL=YOUR_MODEL_NAME
-```
+See the terms and scope in the [existing LICENSE](LICENSE). This documentation does not modify licensing or asset rights.
 
-`AI_API_KEY` is a server-side secret and must never have a `NEXT_PUBLIC_` prefix. `AI_BASE_URL` is the base URL (usually ending in `/v1`); do not append `/chat/completions`. Enter a model supported by your provider. For another provider, follow its documented URL and model. Leave AI values empty if you do not need chat. Restart the server after editing `.env.local`.
+Repository owner / contact: [@duongdvh](https://github.com/duongdvh). Report issues via [Issues](https://github.com/duongdvh/life-assistant/issues).
 
-### 5. Run the app
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:3000`, sign up/sign in, then try creating a task, goal, habit, and memory. Stop with `Ctrl+C`.
-
-## Useful commands
-
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Run the production build |
-| `npm run lint` | Run ESLint checks |
-
-## Main folders
-
-- `app/`: Next.js UI and server routes.
-- `components/`: reusable UI components.
-- `lib/`: Supabase clients and shared utilities.
-- `supabase/migrations/`: schema, indexes, and RLS policies.
-- `.env.example`: configuration template without secrets.
-
-## Privacy and security
-
-Tasks, goals, habits, and memories live in your Supabase project. Chat sends the current message, part of the session history, and some memories to your AI provider. Review its data policy before sending sensitive information. Chat is not stored in the database and may disappear after a page reload. RLS helps isolate account data; before making the app public, independently assess security, rate limits, backups, monitoring, and privacy requirements. Never commit `.env.local`, API keys, service-role keys, passwords, or user data.
-
-## Troubleshooting
-
-| Issue | How to resolve |
-| --- | --- |
-| Unsupported Node version | Run `node --version`, install Node.js 20.9+, and open a new terminal. |
-| Missing Supabase URL/key or data does not load | Check variable names and values in `.env.local`, then restart `npm run dev`. |
-| Table queries fail | Run the migration on the correct project and check RLS/policies. |
-| Confirmation email redirects incorrectly | Check Site URL and Redirect URLs in Supabase Auth. |
-| Chat provider/configuration error | Check API key, base URL, model, quota, then restart the server. |
-| Port 3000 is busy | Run `npm run dev -- --port 3001` and open `http://localhost:3001`. |
-
-## Deployment
-
-Choose a host that supports Next.js/Node.js. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and optional AI variables in the host's environment/secret settings. Update Supabase Site URL and Redirect URLs to your production domain, then run `npm run build`. This repository does not provision hosting or a domain; do not upload `.env.local` as a public file.
-
-## License
-
-This repository is licensed under the MIT License. See [LICENSE](LICENSE) for the full terms; redistributions must retain the copyright and license notice.
-
-
-## Naming and commit conventions
-
-These notes describe the current structure and suggest a consistent approach for new changes; existing file names and history are not automatically renamed or rewritten.
-
-### Naming
-
-- Preserve Next.js `page.tsx`, `layout.tsx`, and `route.ts` names. Use `PascalCase` for components, `camelCase` for TypeScript variables/functions, and the existing kebab-case file style. Do not rename applied Supabase migrations; follow the existing `AGENTS.md` when developing code.
-- Prefer descriptive names for new files and folders; use lowercase kebab-case where appropriate, without overriding framework conventions or existing Python/module names. Paths are case-sensitive; update references if a rename is necessary.
-- New branch names may describe their purpose, e.g. `feat/short-description` or `fix/short-description`; keep the existing default branch.
-
-### Commits
-
-Recent history mainly uses direct English descriptions. Use a concise imperative subject for new commits, e.g. `Add image preview`, `Fix mobile layout`, `Update setup guide`; do not rewrite existing history.
-
-- Keep each commit focused; inspect `git status`, `git diff`, and `git diff --cached`, then run the checks relevant to the change.
-- Never commit secrets, real `.env` files, private data, or unnecessary generated files. Check third-party licenses and retain required notices and attribution.
-- Add a `Co-authored-by: Name <email>` trailer only for a real consenting co-author; do not rewrite shared history. On GitHub use **Commit changes…**, or stage specific files and use `git commit -m "Describe the change"`.
+**Detailed documentation before standardization:** [README.en.md](https://github.com/duongdvh/life-assistant/blob/fdcb1b74ba61842566f2eec72970d5616b93f606/README.en.md). Retained for advanced instructions and prior conventions; recheck against current source.
