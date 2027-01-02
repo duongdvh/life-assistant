@@ -16,21 +16,6 @@ Minh họa chức năng, không phải screenshot.
 
 URL demo công khai: **[CẦN BỔ SUNG]**. Chạy cục bộ theo hướng dẫn bên dưới.
 
-## Mục lục
-
-- [Giới thiệu](#giới-thiệu)
-- [Tính năng chính](#tính-năng-chính)
-- [Công nghệ sử dụng](#công-nghệ-sử-dụng)
-- [Yêu cầu hệ thống và cài đặt](#yêu-cầu-hệ-thống-và-cài-đặt)
-- [Cách dùng](#cách-dùng)
-- [Cấu hình và biến môi trường](#cấu-hình-và-biến-môi-trường)
-- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
-- [Kiểm thử](#kiểm-thử)
-- [Lộ trình](#lộ-trình)
-- [Đóng góp](#đóng-góp)
-- [Câu hỏi thường gặp](#câu-hỏi-thường-gặp)
-- [Giấy phép và liên hệ](#giấy-phép-và-liên-hệ)
-
 ## Giới thiệu
 
 Dành cho cá nhân cần theo dõi việc cần làm, mục tiêu, thói quen và lưu ghi nhớ.
